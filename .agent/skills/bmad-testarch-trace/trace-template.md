@@ -22,7 +22,7 @@ externalPointerStatus: ''
 
 ---
 
-Note: This workflow does not generate tests. If gaps exist, run `*atdd` or `*automate` to create coverage.
+Note: This workflow does not generate tests. If gaps exist, run `/bmad-testarch-atdd` or `/bmad-testarch-automate` to create coverage.
 
 ## PHASE 1: REQUIREMENTS TRACEABILITY
 
@@ -63,6 +63,9 @@ Note: This workflow does not generate tests. If gaps exist, run `*atdd` or `*aut
   - Missing: {MISSING_SCENARIO_1}
   - Missing: {MISSING_SCENARIO_2}
 
+- **Considered and rejected:** (if any test claims this criterion without establishing it)
+  - `{TEST_ID}` - {TEST_FILE}:{LINE}: {WHY_ITS_ASSERTIONS_DO_NOT_ESTABLISH_THE_CRITERION}
+
 - **Recommendation:** {RECOMMENDATION_TEXT}
 
 ---
@@ -71,11 +74,11 @@ Note: This workflow does not generate tests. If gaps exist, run `*atdd` or `*aut
 
 - **Coverage:** FULL ✅
 - **Tests:**
-  - `1.3-E2E-001` - tests/e2e/auth.spec.ts:12
+  - `1.3-E2E-001` - `tests/e2e/auth.spec.ts:12`
     - **Given:** User has valid credentials
     - **When:** User submits login form
     - **Then:** User is redirected to dashboard
-  - `1.3-UNIT-001` - tests/unit/auth-service.spec.ts:8
+  - `1.3-UNIT-001` - `tests/unit/auth-service.spec.ts:8`
     - **Given:** Valid email and password hash
     - **When:** validateCredentials is called
     - **Then:** Returns user object
@@ -86,7 +89,7 @@ Note: This workflow does not generate tests. If gaps exist, run `*atdd` or `*aut
 
 - **Coverage:** PARTIAL ⚠️
 - **Tests:**
-  - `1.3-E2E-003` - tests/e2e/auth.spec.ts:44
+  - `1.3-E2E-003` - `tests/e2e/auth.spec.ts:44`
     - **Given:** User requests password reset
     - **When:** User clicks reset link in email
     - **Then:** User can set new password
@@ -104,6 +107,8 @@ Note: This workflow does not generate tests. If gaps exist, run `*atdd` or `*aut
 ### Gap Analysis
 
 #### Critical Gaps (BLOCKER) ❌
+
+Every P0 criterion below FULL coverage, whatever its status. Gate Rule 1 requires P0 coverage at 100% and counts only FULL, so each entry here fails the gate on its own.
 
 {CRITICAL_GAP_COUNT} gaps found. **Do not release until resolved.**
 
@@ -194,7 +199,7 @@ Note: This workflow does not generate tests. If gaps exist, run `*atdd` or `*aut
 **WARNING Issues** ⚠️
 
 - `1.3-E2E-001` - 145 seconds (exceeds 90s target) - Optimize fixture setup to reduce test duration
-- `1.3-UNIT-005` - 320 lines (exceeds 300 line limit) - Split into multiple focused test files
+- `1.3-UNIT-005` - 1020 lines (exceeds 1000 line limit) - Split into multiple focused test files
 
 **INFO Issues** ℹ️
 
@@ -261,7 +266,7 @@ Note: This workflow does not generate tests. If gaps exist, run `*atdd` or `*aut
 **Short-term Actions (This Milestone)**
 
 1. **Enhance P2 Coverage** - Add E2E validation for session timeout (`1.3-E2E-005`). Currently UNIT-ONLY coverage.
-2. **Split Large Test File** - Break `1.3-UNIT-005` (320 lines) into multiple focused test files (<300 lines each).
+2. **Split Large Test File** - Break `1.3-UNIT-005` (1020 lines) into multiple focused test files (≤1000 lines each).
 
 **Long-term Actions (Backlog)**
 
@@ -437,6 +442,31 @@ Note: This workflow does not generate tests. If gaps exist, run `*atdd` or `*aut
 
 ---
 
+### Waiver Register Review
+
+Read from `{waiver_register_input}`. Every waiver filed against this gate is listed, whether or not it holds up. No waiver on this list changed the decision above: a waiver is a human override applied after the fact, and the workflow never derives one.
+
+**Waivers filed:** {WAIVER_COUNT} ({VALID_COUNT} valid, {INVALID_COUNT} invalid)
+
+| ID          | Covers         | Priority   | Valid | Failed checks      |
+| ----------- | -------------- | ---------- | ----- | ------------------ |
+| {WAIVER_ID} | {CRITERION_ID} | {PRIORITY} | ✅/❌ | {FAILED_CHECK_IDS} |
+
+Check ids are defined in the "Waiver Scenarios" section of `checklist.md`. A gap covered by a waiver stays in the gap analysis and stays in every coverage percentage.
+
+**Example:**
+
+| ID  | Covers | Priority | Valid | Failed checks                            |
+| --- | ------ | -------- | ----- | ---------------------------------------- |
+| W-4 | AC-12  | P2       | ✅    | none                                     |
+| W-5 | AC-6   | P1       | ❌    | `expiry_present`, `remediation_due_date` |
+
+> W-5 states no expiry date and its remediation plan carries no due date, so it is an open-ended acceptance of a P1 gap. AC-6 remains in the high-priority gap list.
+
+Delete this section when no waiver register exists.
+
+---
+
 ### {Section: Delete if not applicable}
 
 #### Residual Risks (For CONCERNS or WAIVED)
@@ -456,6 +486,8 @@ List unresolved P1/P2 issues that don't block release but should be tracked:
 ---
 
 #### Waiver Details (For WAIVED only)
+
+The fields below are the waiver contract: the `contract_complete` check in `checklist.md`'s "Waiver Scenarios" section requires every one of them. That section holds the validity rules; this one holds the fields.
 
 **Original Decision**: ❌ FAIL
 
@@ -560,7 +592,7 @@ Top blockers requiring immediate attention:
 
 3. **Re-Run Gate After Fixes**
    - Re-run full test suite after fixes
-   - Re-run `bmad tea *trace` workflow
+   - Re-run `/bmad-testarch-trace`
    - Verify decision is PASS before deploying
 
 ---
@@ -678,7 +710,7 @@ traceability_and_gate:
 - **Test Design:** {TEST_DESIGN_PATH} (if available)
 - **Tech Spec:** {TECH_SPEC_PATH} (if available)
 - **Test Results:** {TEST_RESULTS_PATH}
-- **NFR Assessment:** {NFR_FILE_PATH} (if available)
+- **NFR Evidence Audit:** {NFR_FILE_PATH} (if available)
 - **Test Files:** {TEST_DIR_PATH}
 
 ---
