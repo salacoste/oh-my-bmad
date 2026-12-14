@@ -1,0 +1,40 @@
+# Everything true of the whole tea module. Unknown keys and tables are ignored.
+
+[bmod]
+code = "tea"
+version = "4.10.3"
+update_source = "github:bmad-code-org/bmad-method-test-architecture-enterprise/skills"
+skills = [
+  "bmad-tea",
+  "bmad-tea-teach-me-testing",
+  "bmad-tea-automate",
+  "bmad-tea-evaluate",
+  "bmad-tea-framework",
+  "bmad-tea-nfr",
+  "bmad-tea-test-design",
+  "bmad-tea-test-review",
+  "bmad-tea-trace",
+]
+required_skills = [{ skill = "bmad", version = "7.0.2", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+pre_install_message = ""
+post_install_message = '''
+TEA is ready with its recommended defaults (stored under `[modules.tea]` in `_bmad/config.toml`). Talk to Murat (`bmad-tea`) or start with Test Design (`bmad-tea-test-design`), and ask the BMad Agent anytime to view or change your TEA settings.
+
+Playwright Utils, Pact.js Utils, the Playwright CLI or MCP servers, and the SmartBear MCP each need their own install. Test Framework (`bmad-tea-framework`) installs the utils packages and owns framework and CI setup. Test Automation (`bmad-tea-automate`) owns red and expand test generation with run-and-heal enabled by default. Move older CI and ATDD customization files into `[workflow.ci]` and `[workflow.red]` with `bmad migrate tea`, or run `npx --package=bmad-method-test-architecture-enterprise@4 tea-migrate-customizations --project-root .`. If `bmad setup` cleanup lists `bmad-tea-ci` or `bmad-tea-atdd` customizations as unused, run the migration first and keep the cleanup backup until it has run.
+'''
+
+# Seeded silently by `bmad setup` into _bmad/config.toml. Members read each value as modules.tea.<key>.
+[bmod.config_defaults]
+test_artifacts = "{project-root}/_bmad-output/test-artifacts"
+tea_use_playwright_utils = "true"
+tea_use_pactjs_utils = "true"
+tea_pact_mcp = "mcp"
+tea_browser_automation = "auto"
+tea_execution_mode = "auto"
+tea_capability_probe = "true"
+test_stack_type = "auto"
+test_framework = "auto"
+auto_validate = "true"
+auto_heal_failures = "true"
+max_healing_iterations = "3"
+use_mcp_healing = "true"
